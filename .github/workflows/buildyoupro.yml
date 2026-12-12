@@ -105,6 +105,12 @@ on:
         required: false
         type: boolean
 
+      youfixplaybackissues:
+        description: "Integrate YouFixPlaybackIssues(iOS16+)"
+        default: false
+        required: false
+        type: boolean
+
 #      isponsorblock:
 #        description: "Integrate iSponsorBlock(21.25.5+ incompatible)"
 #        default: false
@@ -157,6 +163,7 @@ jobs:
       youmute: ${{ inputs.youmute }}
       youloop: ${{ inputs.youloop }}
       opensafari: ${{ inputs.opensafari }}
+      youfixplaybackissues: ${{ inputs.youfixplaybackissues }}
 #     isponsorblock: ${{ inputs.isponsorblock }}
 #     ythold: ${{ inputs.ythold }}
 #     nativeshare: ${{ inputs.nativeshare }}
@@ -175,7 +182,7 @@ jobs:
       - name: Hide Sensitive Inputs
         uses: levibostian/action-hide-sensitive-inputs@v1
         with:
-          exclude_inputs: bundle_id,display_name,demc,ytlowcontrastmode,opensafari,youpip,ytuhd,ryd,ytabconfig,youquality,ytweaks,youchoose,yougetcaption,youspeed,youmute,youloop
+          exclude_inputs: bundle_id,display_name,demc,ytlowcontrastmode,opensafari,youpip,ytuhd,ryd,ytabconfig,youquality,ytweaks,youchoose,yougetcaption,youspeed,youmute,youloop,youfixplaybackissues
 
       - name: Download Built Debs
         uses: actions/download-artifact@v8

@@ -79,6 +79,10 @@ on:
         type: boolean
         required: false
         default: false
+      youfixplaybackissues:
+        type: boolean
+        required: false
+        default: false
       pleasedontstopthemusic:
         type: boolean
         required: false
@@ -209,6 +213,7 @@ jobs:
           ythold_commit: ${{ steps.commit_hashes.outputs.ythold }}
           volumeboost_commit: ${{ steps.commit_hashes.outputs.volumeboost }}
           nativeshare_commit: ${{ steps.commit_hashes.outputs.nativeshare }}
+          youfixplaybackissues: ${{ inputs.youfixplaybackissues }}
           youfixplaybackissues_commit: ${{ steps.commit_hashes.outputs.youfixplaybackissues }}
           pleasedontstopthemusic_commit: ${{ steps.commit_hashes.outputs.pleasedontstopthemusic }}
 
@@ -362,7 +367,7 @@ jobs:
           mv packages/*.deb ${{ github.workspace }}/nativeshare.deb
 
       - name: Clone and Build YouFixPlaybackIssues
-        if: steps.cache_tweaks.outputs.cache_youfixplaybackissues_hit != 'true'
+        if: inputs.youfixplaybackissues == true && steps.cache_tweaks.outputs.cache_youfixplaybackissues_hit != 'true'
         run: |
           git clone --quiet --depth=1 https://github.com/mrdrvt99/YouFixPlaybackIssues.git
           cd YouFixPlaybackIssues/YouFixPlaybackIssues && make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless TARGET=iphone:clang:${SDK_VERSION}
