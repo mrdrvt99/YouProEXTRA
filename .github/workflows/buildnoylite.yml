@@ -112,7 +112,7 @@ on:
         type: boolean
 
       ythold:
-        description: "Integrate YTHoldForSpeed"
+        description: "Integrate YTHoldForSpeed(iOS14+)"
         default: false
         required: false
         type: boolean
@@ -125,6 +125,12 @@ on:
 
       nativeshare:
         description: "Integrate YTNativeShare(19.35.3+)"
+        default: false
+        required: false
+        type: boolean
+
+      youfixplaybackissues:
+        description: "Integrate YouFixPlaybackIssues(iOS16+)"
         default: false
         required: false
         type: boolean
@@ -167,6 +173,7 @@ jobs:
       youmute: ${{ inputs.youmute }}
       youloop: ${{ inputs.youloop }}
       opensafari: ${{ inputs.opensafari }}
+      youfixplaybackissues: ${{ inputs.youfixplaybackissues }}
       pleasedontstopthemusic: ${{ inputs.pleasedontstopthemusic }}
 
   package:
@@ -182,7 +189,7 @@ jobs:
       - name: Hide Sensitive Inputs
         uses: levibostian/action-hide-sensitive-inputs@v1
         with:
-          exclude_inputs: bundle_id,display_name,demc,ytlowcontrastmode,isponsorblock,ythold,volumeboost,nativeshare,opensafari,youpip,ytuhd,ryd,ytabconfig,youquality,ytweaks,youchoose,yougetcaption,youspeed,youmute,youloop,pleasedontstopthemusic
+          exclude_inputs: bundle_id,display_name,demc,ytlowcontrastmode,isponsorblock,ythold,volumeboost,nativeshare,opensafari,youpip,ytuhd,ryd,ytabconfig,youquality,ytweaks,youchoose,yougetcaption,youspeed,youmute,youloop,pleasedontstopthemusic,youfixplaybackissues
 
       - name: Download Built Debs
         uses: actions/download-artifact@v8

@@ -111,6 +111,9 @@ inputs:
   nativeshare_commit:
     required: false
     default: 'disabled'
+  youfixplaybackissues:
+    required: false
+    default: 'false'
   youfixplaybackissues_commit:
     required: true
   pleasedontstopthemusic_commit:
@@ -308,7 +311,7 @@ runs:
         key: nativeshare-${{ inputs.nativeshare_commit }}-sdk${{ inputs.sdk_version }}
 
     - uses: actions/cache@v6
-      if: inputs.youfixplaybackissues_commit != ''
+      if: inputs.youfixplaybackissues == 'true' && inputs.youfixplaybackissues_commit != ''
       id: cache_youfixplaybackissues
       with:
         path: ${{ github.workspace }}/youfixplaybackissues.deb
