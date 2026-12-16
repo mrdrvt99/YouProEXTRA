@@ -167,6 +167,8 @@ jobs:
           plist_dir="$RUNNER_TEMP/ytplist"
           mkdir -p "$plist_dir"
           unzip -q -j -o youtube.ipa "Payload/YouTube.app/Info.plist" -d "$plist_dir"
+          mkdir -p ytextracted
+          unzip -q -o youtube.ipa "Payload/YouTube.app/YouTube" -d ytextracted
           yt_version="$(plutil -extract CFBundleVersion raw -o - "$plist_dir/Info.plist" | tr -d '\r\n' | tr -c 'A-Za-z0-9._+~-' '_')"
           rm -rf "$plist_dir"
           if [ -z "$yt_version" ]; then
@@ -216,6 +218,12 @@ jobs:
           download "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" /usr/local/bin/tbd
           chmod +x /usr/local/bin/tbd
 
+      - name: Download Mach-O header compaction script
+        run: |
+          curl -fsSL -o machohdr.py \
+            https://raw.githubusercontent.com/Tonwalter888/YouMod/main/tools/machohdr.py
+          chmod +x machohdr.py
+          
       - name: Clone Open in YouTube (Safari Extension)
         if: inputs.opensafari == true
         run: |
@@ -295,10 +303,6 @@ jobs:
           find Files -type f \( -name "*.h" -o -name "*.x" -o -name "*.m" \) -exec perl -pi -e 's/#import <roothide\.h>/#import <rootless.h>\n#define jbroot(path) ROOT_PATH_NS(path)/g' {} +
           if [ -f control ]; then ctl=control; else ctl=DEBIAN/control; fi
           version="$(grep '^Version:' "$ctl" | awk '{print $2}' | tr -d '\r\n' | tr -c 'A-Za-z0-9._+~-' '_')"
-          if [ -z "$version" ]; then
-            echo "::error::Could not read the version from $ctl"
-            exit 1
-          fi
           echo "YOUMOD_VERSION=$version" >> "$GITHUB_ENV"
           make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless
           mv packages/*.deb ${{ github.workspace }}/youmod.deb
@@ -436,6 +440,15 @@ jobs:
           ipa_name="YouMod_${YT_VERSION}_${YOUMOD_VERSION}.ipa"
           cyan -i youtube.ipa -o "$ipa_name" -uwesf "${tweaks[@]}" -n "$DISPLAY_NAME" -b "$BUNDLE_ID"
           echo "IPA_NAME=$ipa_name" >> "$GITHUB_ENV"
+
+      - name: Fix Mach-O header room
+        run: |
+          mkdir -p "$THEOS/toolchain/linux/iphone/bin"
+          ln -sf "$(xcrun -f clang)" "$THEOS/toolchain/linux/iphone/bin/clang"
+          python3 machohdr.py check \
+            ytextracted/Payload/YouTube.app/YouTube \
+            "$IPA_NAME" \
+            "$IPA_NAME"
 
       - name: Create a Draft Release
         env:
