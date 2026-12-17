@@ -16,8 +16,8 @@
 ---
 
 - [YouPip](https://github.com/PoomSmart/YouPiP) -  Enables native PiP in iOS YouTube app.
-- [YTUHD](https://github.com/Tonwalter888/YTUHD) - Unlocks 1440p and 2160p resolutions in iOS YouTube app.
-  > ⚠️ **NOTE:** YTUHD is not compatible with versions +21.25.5 and above.⚠️
+- [YTUHD](https://github.com/PoomSmart/YTUHD) - Unlocks 1440p and 2160p resolutions in iOS YouTube app.
+  > ⚠️ **NOTE:** Compatibility depends on the iOS version, device hardware, and YouTube version. It may not work on all configs. works best in older devices and older YT builds.⚠️
 - [ReturnYoutubeDislikes](https://github.com/PoomSmart/Return-YouTube-Dislikes) -  Brings Back Dislikes On YouTube iOS. 
 - [YouMute](https://github.com/PoomSmart/YouMute) - Mutes/unmutes videos on iOS YouTube app faster.**(🛠️custom build)**
 - [YouSpeed](https://github.com/PoomSmart/YouSpeed) - Views/changes video speed in iOS YouTube app faster.**(🛠️custom build)**
