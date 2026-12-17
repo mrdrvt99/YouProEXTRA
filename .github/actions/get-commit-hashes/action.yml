@@ -133,7 +133,7 @@ runs:
         }
 
         get_hash youpip               PoomSmart/YouPiP
-        get_hash ytuhd                Tonwalter888/YTUHD
+        get_hash ytuhd                PoomSmart/YTUHD
         get_hash ryd                  PoomSmart/Return-YouTube-Dislikes
         get_hash ygs                  PoomSmart/YouGroupSettings
         get_hash ytvo                 PoomSmart/YTVideoOverlay

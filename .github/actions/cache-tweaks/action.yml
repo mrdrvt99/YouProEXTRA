@@ -182,7 +182,7 @@ runs:
       id: cache_ytuhd
       with:
         path: ${{ github.workspace }}/ytuhd.deb
-        key: ytuhd-${{ inputs.ytuhd_commit }}-sdk${{ inputs.sdk_version }}
+        key: ytuhd-v1-${{ inputs.ytuhd_commit }}-sdk${{ inputs.sdk_version }}
 
     - uses: actions/cache@v6
       if: inputs.ryd == 'true' && inputs.ryd_commit != ''

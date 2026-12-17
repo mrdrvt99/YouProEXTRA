@@ -64,7 +64,7 @@ on:
         type: boolean
 
       ytuhd:
-        description: "Integrate YTUHD(21.25.5+ incompatible)"
+        description: "Integrate YTUHD"
         default: false
         required: false
         type: boolean
