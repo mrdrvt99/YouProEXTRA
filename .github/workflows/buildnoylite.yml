@@ -185,7 +185,16 @@ jobs:
       contents: write
     env:
       HOMEBREW_NO_ENV_HINTS: 1
+      SDK_VERSION: '26.5'
     steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v7
+
+      - name: Cache Theos
+        uses: ./.github/actions/cache-theos
+        with:
+          sdk_version: ${{ env.SDK_VERSION }}
+
       - name: Hide Sensitive Inputs
         uses: levibostian/action-hide-sensitive-inputs@v1
         with:
@@ -222,6 +231,8 @@ jobs:
           plist_dir="$RUNNER_TEMP/ytplist"
           mkdir -p "$plist_dir"
           unzip -q -j -o youtube.ipa "Payload/YouTube.app/Info.plist" -d "$plist_dir"
+          mkdir -p ytextracted
+          unzip -q -o youtube.ipa "Payload/YouTube.app/YouTube" -d ytextracted
           yt_version="$(plutil -extract CFBundleVersion raw -o - "$plist_dir/Info.plist" | tr -d '\r\n' | tr -c 'A-Za-z0-9._+~-' '_')"
           rm -rf "$plist_dir"
           if [ -z "$yt_version" ]; then
@@ -252,6 +263,18 @@ jobs:
           ipa_name="YouProExtra_IPA_${YT_VERSION}.ipa"
           cyan -i youtube.ipa -o "$ipa_name" -uwesf "${tweaks[@]}" -n "$DISPLAY_NAME" -b "$BUNDLE_ID"
           echo "IPA_NAME=$ipa_name" >> "$GITHUB_ENV"
+
+      - name: Check Mach-O header room
+        run: |
+          curl -fsSL -o machohdr.py \
+            https://raw.githubusercontent.com/Tonwalter888/YouMod/main/tools/machohdr.py
+          chmod +x machohdr.py
+          mkdir -p "$THEOS/toolchain/linux/iphone/bin"
+          ln -sf "$(xcrun -f clang)" "$THEOS/toolchain/linux/iphone/bin/clang"
+          python3 machohdr.py check \
+            ytextracted/Payload/YouTube.app/YouTube \
+            "$IPA_NAME" \
+            "$IPA_NAME"
 
       - name: Create a Draft Release
         env:

@@ -217,12 +217,6 @@ jobs:
           }
           download "https://github.com/inoahdev/tbd/releases/download/2.2/tbd-mac" /usr/local/bin/tbd
           chmod +x /usr/local/bin/tbd
-
-      - name: Download Mach-O header compaction script
-        run: |
-          curl -fsSL -o machohdr.py \
-            https://raw.githubusercontent.com/Tonwalter888/YouMod/main/tools/machohdr.py
-          chmod +x machohdr.py
           
       - name: Clone Open in YouTube (Safari Extension)
         if: inputs.opensafari == true
@@ -443,8 +437,11 @@ jobs:
           cyan -i youtube.ipa -o "$ipa_name" -uwesf "${tweaks[@]}" -n "$DISPLAY_NAME" -b "$BUNDLE_ID"
           echo "IPA_NAME=$ipa_name" >> "$GITHUB_ENV"
 
-      - name: Fix Mach-O header room
+      - name: Check Mach-O header room
         run: |
+          curl -fsSL -o machohdr.py \
+            https://raw.githubusercontent.com/Tonwalter888/YouMod/main/tools/machohdr.py
+          chmod +x machohdr.py
           mkdir -p "$THEOS/toolchain/linux/iphone/bin"
           ln -sf "$(xcrun -f clang)" "$THEOS/toolchain/linux/iphone/bin/clang"
           python3 machohdr.py check \
